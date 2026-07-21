@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Bento Dashboard</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  :root{
+    --pink-bg: #fbdfe4;
+    --pink-soft: #fce3e7;
+    --cream: #f7f4f1;
+    --black: #111111;
+    --red: #ef4a5e;
+    --green: #16a34a;
+    --gray: #8b8b8b;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    background: #0b0b0b;
+    padding: 24px;
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: 130px;
+    gap: 18px;
+    max-width: 1500px;
+    margin: 0 auto;
+  }
+
+  .card{
+    border-radius: 26px;
+    padding: 26px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- positions ---- */
+  .brand{ grid-column: 1; grid-row: 1 / span 4; background: var(--pink-bg); justify-content: flex-start; }
+  .views{ grid-column: 2; grid-row: 1 / span 2; background: var(--cream); }
+  .newusers{ grid-column: 3; grid-row: 1 / span 2; background: var(--cream); }
+  .team{ grid-column: 4; grid-row: 1 / span 2; background: var(--cream); }
+
+  .hero{ grid-column: 2 / span 2; grid-row: 3 / span 3; background: linear-gradient(160deg, #f6c9ce, #f9dde1); }
+  .clients{ grid-column: 4; grid-row: 3 / span 2; background: var(--cream); }
+
+  .smartagency{ grid-column: 1; grid-row: 5 / span 3; background: #171717; color: white; justify-content: flex-start;}
+  .cubo{ grid-column: 4; grid-row: 5 / span 3; background: var(--cream); align-items: center; text-align: center; justify-content: center;}
+
+  .font{ grid-column: 2; grid-row: 6 / span 2; background: var(--cream); }
+  .future{ grid-column: 3; grid-row: 6 / span 2; background: var(--pink-bg); }
+
+  /* ---------- generic text styles ---------- */
+  h1,h2,h3{ font-weight: 800; letter-spacing: -0.02em; }
+  .label{ font-size: 15px; color: #333; font-weight: 500;}
+  .muted{ color: var(--gray); font-size: 13px; }
+  .dots{ position:absolute; top:24px; right:24px; font-size:20px; color:#333; cursor:pointer; }
+
+  /* ---- brand card ---- */
+  .brand-title{ font-size: 24px; line-height:1.2; margin-bottom: 30px; }
+  .ring-wrap{ position: relative; width: 190px; height: 190px; margin: 10px auto 20px; }
+  .ring-wrap svg{ transform: rotate(-90deg); }
+  .ring-label{ position:absolute; top:50%; left:50%; transform: translate(-50%,-50%); text-align:center;}
+  .ring-label .pct{ font-size: 34px; font-weight: 800;}
+  .ring-label .sub{ font-size:13px; color:#444; margin-top:2px;}
+  .big-stat{ font-size: 40px; font-weight: 800; margin-top: 10px; }
+  .contrib{ font-size: 14px; color:#333; margin: 6px 0 18px; line-height:1.4; }
+  .btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background: white; border-radius: 30px; padding: 10px 18px;
+    font-size: 14px; font-weight: 600; width: fit-content; cursor: pointer;
+  }
+
+  /* ---- project views ---- */
+  .views-top{ display:flex; align-items:flex-start; justify-content: space-between;}
+  .heart-badge{ background: var(--pink-soft); border-radius:50%; width:52px; height:52px; display:flex; align-items:center; justify-content:center; font-size:22px;}
+  .big-number{ font-size: 44px; font-weight: 800; margin-top: 6px;}
+  .pill{
+    display:inline-flex; align-items:center; gap:6px; background: var(--pink-soft);
+    color: var(--red); border-radius: 20px; padding: 6px 12px; font-size: 13px; font-weight:700; margin-top:14px;
+  }
+
+  /* ---- new users ---- */
+  .newusers-icon{
+    position:absolute; right:26px; top:70px;
+    background: var(--pink-soft); border-radius: 16px; width:56px; height:56px;
+    display:flex; align-items:center; justify-content:center; font-size: 24px;
+  }
+  .plus-green{ color: var(--green); font-weight: 700; font-size: 15px; }
+
+  /* ---- team ---- */
+  .avatars{ display:flex; margin-top: 18px; }
+  .avatar{
+    width: 44px; height:44px; border-radius:50%; border:3px solid var(--cream);
+    margin-left:-12px; background-size:cover; background-position:center;
+    display:flex; align-items:center; justify-content:center; font-size:12px; color:white; font-weight:700;
+  }
+  .avatar:first-child{ margin-left:0; }
+  hr.divider{ border:none; border-top:1px solid #e5e5e5; margin: 18px 0 12px;}
+
+  /* ---- hero card ---- */
+  .hero-inner{ position:relative; flex:1; display:flex; align-items:flex-end; justify-content:center;}
+  .figure{
+    width: 260px; height: 100%; max-height: 320px; border-radius: 20px 20px 0 0;
+    background: linear-gradient(180deg,#e79aa3,#c9707d);
+    display:flex; align-items:flex-end; justify-content:center; overflow:hidden;
+    position:relative;
+  }
+  .figure .head{
+    width:110px; height:110px; border-radius:50%; background:#8a5a3f;
+    position:absolute; top:14px; left:50%; transform:translateX(-50%);
+  }
+  .figure .body{
+    width:200px; height:200px; border-radius: 100px 100px 0 0; background:#e4a2b0;
+    position:absolute; bottom:0; left:50%; transform:translateX(-50%);
+  }
+  .float-card{
+    position:absolute; background:white; border-radius:16px; padding:14px 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08); font-size:13px;
+  }
+  .fc-title{ font-weight:700; font-size:14px; display:flex; justify-content:space-between; align-items:center; gap:14px; margin-bottom:8px;}
+  .growth{ top: 40px; left: 26px; width: 165px; }
+  .conversion{ top: 20px; right: 26px; width: 195px; }
+  .plays{ bottom: 26px; left: 26px; display:flex; align-items:center; gap:12px; padding: 12px 18px; border-radius: 40px;}
+  .play-btn{ width:34px; height:34px; border-radius:50%; background: var(--red); color:white; display:flex; align-items:center; justify-content:center; font-size:14px;}
+  .engagement{ bottom: 26px; right: 26px; width: 175px; }
+  .eng-num{ font-size:22px; font-weight:800; margin: 4px 0 2px;}
+
+  .bars{ display:flex; align-items:flex-end; gap:8px; height:70px; margin-top: 6px;}
+  .bar{ width:14px; border-radius: 4px 4px 0 0; }
+  .bar-labels{ display:flex; gap:8px; font-size:10px; color:var(--gray); margin-top:6px;}
+  .bar-labels span{ width:14px; text-align:center; }
+
+  /* ---- clients card ---- */
+  .clients-icon{
+    position:absolute; right:26px; bottom:26px;
+    background: var(--pink-soft); border-radius:16px; width:52px; height:52px;
+    display:flex; align-items:center; justify-content:center; font-size:22px; color: var(--red);
+  }
+
+  /* ---- smart agency ---- */
+  .sa-title{ font-size: 26px; line-height:1.25; }
+  .sa-title .pink{ color: #f9a8b4; }
+  .arrow-badge{
+    position:absolute; top:26px; right:26px; background:#2a2a2a; border-radius:50%;
+    width:36px; height:36px; display:flex; align-items:center; justify-content:center;
+  }
+  .sa-photos{ display:flex; gap:10px; margin-top:auto; padding-top: 20px; }
+  .sa-photo{ flex:1; height:150px; border-radius:16px; background-size:cover; background-position:center; }
+  .sa-avatars{ display:flex; margin-top:12px; }
+
+  /* ---- cubo ---- */
+  .cubo-logo{ margin-bottom: 14px; }
+  .cubo-name{ font-size:30px; font-weight:900; letter-spacing:0.02em; }
+  .cubo-sub{ color: var(--gray); font-size:14px; margin-top:4px; margin-bottom:22px;}
+  .btn-dark{
+    background: #171717; color:white; border-radius:30px; padding:10px 20px;
+    font-size:14px; font-weight:600; display:inline-flex; align-items:center; gap:6px;
+  }
+
+  /* ---- font card ---- */
+  .font-top{ display:flex; justify-content:space-between; align-items:flex-start;}
+  .aa-box{ background: var(--pink-soft); border-radius:14px; width:52px; height:52px; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:700;}
+  .swatches{ display:flex; gap:10px; margin: 16px 0 auto; }
+  .swatch{ width:38px; height:38px; border-radius:10px; }
+  .font-bottom{ display:flex; justify-content:space-between; align-items:center; margin-top:16px; font-size:14px; font-weight:600;}
+
+  /* ---- future card ---- */
+  .future-title{ font-size: 24px; line-height:1.25; }
+  .future-sub{ font-size:14px; color:#333; margin: 10px 0 18px; }
+  .blob{
+    position:absolute; right: 20px; bottom: 10px; width:130px; height:130px;
+    background: radial-gradient(circle at 30% 30%, #2b2b2b, #000);
+    border-radius: 50%; filter: blur(0.3px);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .right-arrow{ font-weight:700; }
+</style>
+</head>
+<body>
+
+<div class="grid">
+
+  <!-- Brand of Designing -->
+  <div class="card brand">
+    <span class="dots">⋯</span>
+    <h2 class="brand-title">Brand of<br>Designing</h2>
+    <div class="ring-wrap">
+      <svg width="190" height="190">
+        <circle cx="95" cy="95" r="80" fill="none" stroke="#f6c9ce" stroke-width="14"/>
+        <circle cx="95" cy="95" r="80" fill="none" stroke="#ef4a5e" stroke-width="14"
+          stroke-dasharray="502" stroke-dashoffset="125.5" stroke-linecap="round"/>
+      </svg>
+      <div class="ring-label">
+        <div class="pct">75%</div>
+        <div class="sub">Progress</div>
+      </div>
+    </div>
+    <div class="big-stat">2.5K</div>
+    <div class="contrib">263 contributions in<br>the last year</div>
+    <div class="btn">View report <span class="right-arrow">›</span></div>
+  </div>
+
+  <!-- Project Views -->
+  <div class="card views">
+    <div class="views-top">
+      <div class="big-number">4.875</div>
+      <div class="heart-badge">❤️</div>
+    </div>
+    <div class="label" style="margin-top:8px;">Project Views<br>last year</div>
+    <div class="pill">📈 +15% <span style="color:#333; font-weight:500;">vs last year</span></div>
+  </div>
+
+  <!-- New Users -->
+  <div class="card newusers">
+    <div class="label" style="font-weight:600; font-size:16px;">New Users</div>
+    <div class="big-number">57K</div>
+    <div class="plus-green">+10% ↗</div>
+    <div class="muted">vs last month</div>
+    <div class="newusers-icon">👥</div>
+  </div>
+
+  <!-- Team -->
+  <div class="card team">
+    <div class="label" style="font-size:18px; font-weight:700; line-height:1.3;">Team of passionate<br>designers and<br>developers</div>
+    <div class="avatars">
+      <div class="avatar" style="background:#c9707d;"></div>
+      <div class="avatar" style="background:#4a4a4a;"></div>
+      <div class="avatar" style="background:#8a8a8a;"></div>
+      <div class="avatar" style="background:#d9a441;"></div>
+      <div class="avatar" style="background:#2b2b2b;">+2</div>
+    </div>
+    <hr class="divider">
+    <div class="label" style="font-weight:700; font-size:16px;">Daily<br>New clients</div>
+    <div class="big-number" style="font-size:38px;">54</div>
+    <div class="plus-green">+40% ↗</div>
+    <div class="muted">vs yesterday</div>
+  </div>
+
+  <!-- Hero -->
+  <div class="card hero">
+    <div class="hero-inner">
+      <div class="figure">
+        <div class="head"></div>
+        <div class="body"></div>
+      </div>
+
+      <div class="float-card growth">
+        <div class="fc-title">Project Growth <span>⋮</span></div>
+        <svg width="140" height="50" viewBox="0 0 140 50">
+          <polyline points="0,40 25,25 50,32 75,10 100,20 125,5" fill="none" stroke="#ef4a5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="125" cy="5" r="5" fill="white" stroke="#ef4a5e" stroke-width="3"/>
+        </svg>
+      </div>
+
+      <div class="float-card conversion">
+        <div class="fc-title">Conversion Age <span>⋮</span></div>
+        <div class="bars">
+          <div class="bar" style="height:35%; background:#f6c9ce;"></div>
+          <div class="bar" style="height:60%; background:#f6c9ce;"></div>
+          <div class="bar" style="height:95%; background:#ef4a5e;"></div>
+          <div class="bar" style="height:55%; background:#f0a441;"></div>
+          <div class="bar" style="height:75%; background:#f0a441;"></div>
+          <div class="bar" style="height:45%; background:#ef4a5e;"></div>
+        </div>
+        <div class="bar-labels">
+          <span>18-24</span><span></span><span>25-34</span><span></span><span>35-44</span><span>45+</span>
+        </div>
+      </div>
+
+      <div class="float-card plays" style="display:flex;">
+        <div class="play-btn">▶</div>
+        <div>
+          <div style="font-weight:800; font-size:16px;">26.807</div>
+          <div class="muted">Total Plays</div>
+        </div>
+      </div>
+
+      <div class="float-card engagement">
+        <div class="fc-title"><span style="color:#ef4a5e;">❤️</span> <span style="flex:1;"></span> <span>⋮</span></div>
+        <div class="eng-num">19,46%</div>
+        <div class="muted">Engagement Rate</div>
+        <div class="plus-green" style="margin-top:4px;">↗ +102,48%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daily New Clients -->
+  <div class="card clients">
+    <div class="label" style="font-weight:700;">Daily<br>New clients</div>
+    <div class="big-number" style="font-size:44px;">54</div>
+    <div class="plus-green">+40% ↗</div>
+    <div class="muted">vs yesterday</div>
+    <div class="clients-icon">👤+</div>
+  </div>
+
+  <!-- Smart Digital Agency -->
+  <div class="card smartagency">
+    <div class="arrow-badge">↗</div>
+    <div class="sa-title">Smart Digital<br>Agency For Your<br><span class="pink">Business</span></div>
+    <div class="sa-photos">
+      <div class="sa-photo" style="background:linear-gradient(160deg,#6b6b6b,#3a3a3a);"></div>
+      <div class="sa-photo" style="background:linear-gradient(160deg,#8a3b3b,#2a2a2a);"></div>
+    </div>
+    <div class="sa-avatars">
+      <div class="avatar" style="background:#d9a441;"></div>
+      <div class="avatar" style="background:#4a4a4a;"></div>
+      <div class="avatar" style="background:#c9707d;"></div>
+      <div class="avatar" style="background:#ef4a5e;">+</div>
+    </div>
+  </div>
+
+  <!-- Cubo -->
+  <div class="card cubo">
+    <svg class="cubo-logo" width="60" height="60" viewBox="0 0 60 60">
+      <circle cx="24" cy="22" r="16" fill="none" stroke="black" stroke-width="2"/>
+      <circle cx="36" cy="22" r="16" fill="none" stroke="black" stroke-width="2"/>
+      <circle cx="30" cy="34" r="16" fill="none" stroke="black" stroke-width="2"/>
+    </svg>
+    <div class="cubo-name">CUBO</div>
+    <div class="cubo-sub">Digital Studio</div>
+    <div class="btn" style="background: var(--pink-soft); color:#111;">Discover more <span class="right-arrow">›</span></div>
+  </div>
+
+  <!-- Font -->
+  <div class="card font">
+    <div class="font-top">
+      <div class="label" style="font-weight:700; font-size:18px;">Font<br><span class="muted" style="font-size:13px;">Sk- Modernist</span></div>
+      <div class="aa-box">Aa</div>
+    </div>
+    <div class="swatches">
+      <div class="swatch" style="background:#171717;"></div>
+      <div class="swatch" style="background:#b5b5b5;"></div>
+      <div class="swatch" style="background:#ef4a5e;"></div>
+      <div class="swatch" style="background:#f6c9ce;"></div>
+    </div>
+    <div class="font-bottom">View all fonts <span class="right-arrow">›</span></div>
+  </div>
+
+  <!-- We build future -->
+  <div class="card future">
+    <div class="future-title">We Build Future of<br>Design Industry</div>
+    <div class="future-sub">Crafting Meaningful UX/UI Design</div>
+    <div class="btn-dark" style="margin-top:auto;">Explore more <span class="right-arrow">›</span></div>
+    <div class="blob"></div>
+  </div>
+
+</div>
+
+</body>
+</html>
